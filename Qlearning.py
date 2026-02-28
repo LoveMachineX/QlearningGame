@@ -4,7 +4,7 @@ import numpy as np
 class QLearningAgent:
     """Q-learning agent"""
 
-    def __init__(self, state_size, action_size=4, learning_rate=0.1, discount=0.95, epsilon=0.3):
+    def __init__(self, state_size, action_size, learning_rate, discount, epsilon):
         self.action_size = action_size
         self.lr = learning_rate  # learning rate α
         self.gamma = discount    # discount factor γ

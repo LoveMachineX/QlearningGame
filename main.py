@@ -1,8 +1,3 @@
-"""
-强化学习游戏环境 - 简易迷宫游戏
-使用Q-learning算法训练智能体
-"""
-
 import matplotlib.pyplot as plt
 from IPython import display
 import pygame
@@ -26,7 +21,6 @@ def test_agent_pygame(agent, max_steps=30, delay=0.5):
     total_reward = 0
     step_count = 0
 
-    # 动作名称
     action_names = ['↑ 上', '↓ 下', '← 左', '→ 右']
 
     running = True
@@ -38,7 +32,6 @@ def test_agent_pygame(agent, max_steps=30, delay=0.5):
     pygame.time.wait(int(delay * 1000))
 
     while running and not env.game_over and not env.reach_exit and step_count < max_steps:
-        # 处理事件
         for event in pygame.event.get():
             if event.type == pygame.QUIT:
                 running = False
@@ -63,7 +56,7 @@ def test_agent_pygame(agent, max_steps=30, delay=0.5):
                                   step_count, total_reward)
 
         # 显示动作信息在控制台
-        action_msg = f"步骤 {step_count}: {action_names[action]}, 奖励: {reward:.1f}"
+        action_msg = f"Step {step_count}: {action_names[action]}, Reward: {reward:.1f}"
         print(action_msg)
 
         # 等待一段时间，以便观察
@@ -73,7 +66,7 @@ def test_agent_pygame(agent, max_steps=30, delay=0.5):
 
     # 显示最终结果
     result_color = (0, 255, 0) if env.reach_exit else (255, 0, 0)
-    result_text = "🎉 成功到达出口！" if env.reach_exit else "❌ 测试失败"
+    result_text = "Arrive exit point" if env.reach_exit else "Test failed"
 
     # 在游戏窗口上方显示结果
     screen = renderer.screen
@@ -88,7 +81,7 @@ def test_agent_pygame(agent, max_steps=30, delay=0.5):
     pygame.display.flip()
 
     print(f"\n{result_text}")
-    print(f"总步数: {step_count}, 总奖励: {total_reward:.1f}")
+    print(f"Total Step: {step_count}, Total Reward: {total_reward:.1f}")
 
     # 等待用户关闭窗口
     waiting = True
@@ -210,19 +203,11 @@ def test_agent(agent, max_steps=30):
         print(f"Test failed. You are lost.")
 
 
-def check_key_state(agent, state=(1, 1, 0, 0, 10)):
-    """查看某个关键状态的学习结果"""
-    if state in agent.q_table:
-        print(f"起点状态的Q值: {agent.q_table[state]}")
-    else:
-        print("该状态不在Q表中")
-
-
 def main_with_pygame():
     """使用Pygame的主函数"""
 
     print("=" * 50)
-    print("开始训练Q-learning智能体...")
+    print("Training Q-learning智能体...")
     print("=" * 50)
 
     # 训练参数
@@ -232,15 +217,13 @@ def main_with_pygame():
     # 训练
     agent, rewards_history, success_history = train_agent(episodes, max_steps_per_episode)
 
-    print("\n训练完成！")
+    print("\nTraining complete！")
     print("=" * 50)
 
     # 绘制学习曲线
-    print("\n绘制训练结果...")
     plot_results(rewards_history, success_history)
 
     # 使用Pygame测试
-    print("\n开始Pygame动画测试（按ESC退出）...")
     agent.epsilon = 0  # 测试模式（不探索）
     test_agent_pygame(agent, max_steps=30, delay=0.5)
 
